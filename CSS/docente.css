@@ -1,0 +1,76 @@
+/* Variables de Estructura Avanzada */
+.dashboard-header-premium { margin-bottom: 25px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
+.dashboard-header-premium h1 { margin: 0; font-size: 24px; color: #0f172a; font-weight: 700; }
+.seccion-titulo-avanzado { font-size: 16px; font-weight: 700; color: #1e293b; margin: 35px 0 15px 0; display: flex; align-items: center; gap: 8px; }
+
+/* Estructura de Tarjetas Premium */
+.premium-card { background: #ffffff; padding: 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+.card-body-layout { display: flex; justify-content: space-between; align-items: center; }
+.counter-num { font-size: 26px; font-weight: 800; color: #0f172a; margin: 5px 0; }
+.counter-subtext { font-size: 11px; color: #64748b; font-weight: 500; }
+.card-icon-side { font-size: 32px; opacity: 0.8; }
+
+/* Grid de Accesos */
+.grid-accesos-premium { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; }
+.acceso-card { background: #ffffff; border: 1px solid #e2e8f0; padding: 20px; border-radius: 8px; text-align: center; cursor: pointer; transition: all 0.2s ease; }
+.acceso-card:hover { transform: translateY(-3px); box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-color: #cbd5e1; }
+.acceso-card i { font-size: 28px; margin-bottom: 12px; }
+.acceso-card h4 { margin: 0 0 4px 0; font-size: 15px; color: #0f172a; }
+.acceso-card p { margin: 0; font-size: 12px; color: #64748b; line-height: 1.4; }
+
+/* Tabla de Horarios Premium */
+.scroll-x-auto { overflow-x: auto; width: 100%; }
+.tabla-horario-premium { width: 100%; border-collapse: collapse; text-align: center; font-size: 13px; min-width: 700px; }
+.tabla-horario-premium th { background: #f1f5f9; padding: 12px; font-weight: 600; color: #475569; border: 1px solid #e2e8f0; }
+.tabla-horario-premium td { border: 1px solid #e2e8f0; padding: 15px 10px; }
+.horario-time { font-weight: bold; background: #f8fafc; color: #334155; width: 110px; }
+.empty-cell { color: #cbd5e1; font-style: italic; }
+.class-cell { color: #ffffff; font-weight: 600; border-radius: 4px; padding: 10px !important; }
+.class-cell span { font-size: 11px; font-weight: normal; opacity: 0.9; }
+.class-cell.software { background: #3b82f6; }
+.class-cell.sistemas { background: #10b981; }
+.class-cell.redes { background: #f59e0b; }
+.class-cell.electronica { background: #8b5cf6; }
+
+/* Grid Dos Columnas */
+.grid-layout-dos-columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 20px; }
+.border-top-red { border-top: 4px solid #ef4444; }
+.border-top-amber { border-top: 4px solid #f59e0b; }
+.card-header-flex { border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 12px; }
+.card-header-flex h4 { margin: 0; font-size: 15px; color: #0f172a; display: flex; align-items: center; gap: 6px; }
+.sub-indicador-p { font-size: 12px; color: #64748b; margin: 0 0 15px 0; }
+
+/* Lista de Alertas Nominales */
+.lista-alertas-nominal { display: flex; flex-direction: column; gap: 12px; }
+.alerta-individual-box { display: flex; align-items: center; gap: 12px; padding: 10px; background: #f8fafc; border-radius: 6px; border: 1px solid #f1f5f9; }
+.alerta-avatar-pseudo { width: 35px; height: 35px; background: #e2e8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #64748b; font-size: 14px; }
+.alerta-info-txt { flex: 1; }
+.alerta-info-txt h5 { margin: 0 0 2px 0; font-size: 13px; color: #1e293b; }
+.alerta-info-txt p { margin: 0; font-size: 11px; color: #64748b; }
+.alerta-status-badge { padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; }
+.alerta-status-badge.critico { background: #fee2e2; color: #dc2626; }
+.alerta-status-badge.advertencia { background: #fef3c7; color: #d97706; }
+
+/* Lista de Formatos */
+.lista-formatos-descarga { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.lista-formatos-descarga li { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #f1f5f9; }
+.lista-formatos-descarga li:last-child { border-bottom: none; padding-bottom: 0; }
+.file-tipo-icon { font-size: 22px; }
+.file-meta-txt { flex: 1; }
+.file-meta-txt h6 { margin: 0 0 2px 0; font-size: 13px; color: #1e293b; }
+.file-meta-txt p { margin: 0; font-size: 11px; color: #64748b; }
+.btn-action-download { background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 6px; cursor: pointer; color: #475569; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.btn-action-download:hover { background: #e2e8f0; color: #0f172a; }
+
+/* Muro de Anuncios */
+.comunicado-card { background: #ffffff; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0; }
+.comunicado-card.urgente { border-left: 5px solid #dc2626; }
+.comunicado-card.informativo { border-left: 5px solid #3b82f6; }
+.comunicado-header-box { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.tag-categoria { padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: bold; text-transform: uppercase; }
+.tag-categoria.urgente { background: #fee2e2; color: #dc2626; }
+.tag-categoria.capacitacion { background: #e0f2fe; color: #0369a1; }
+.comunicado-fecha { font-size: 11px; color: #94a3b8; }
+.comunicado-card h4 { margin: 0 0 6px 0; font-size: 15px; color: #0f172a; }
+.comunicado-card p { margin: 0; font-size: 13px; color: #475569; line-height: 1.5; }
+.margin-top-md { margin-top: 25px; }
