@@ -1,52 +1,340 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-
-<meta charset="UTF-8">
-
-<title>Docente</title>
-
-<link rel="stylesheet" href="../css/panel.css">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Docente Premium - IDEX Pasco</title>
+    <link rel="stylesheet" href="../CSS/docente.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        @keyframes pulse-timer {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.08); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animar-reloj {
+            animation: pulse-timer 1.5s infinite ease-in-out;
+        }
+    </style>
 </head>
 <body>
 
-<div class="sidebar">
-
-    <h2>DOCENTE</h2>
-
-    <ul>
-
-        <li>Dashboard</li>
-        <li>Mis Cursos</li>
-        <li>Subir Notas</li>
-        <li>Ver Estudiantes</li>
-
-    </ul>
-
-</div>
-
-<div class="contenido">
-
-    <h1>
-        Bienvenido Docente
-    </h1>
-
-    <div class="cards">
-
-        <div class="card">
-            <h3>Cursos Asignados</h3>
-            <p>5 Cursos</p>
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h2>IDEX PASCO</h2>
+        </div>
+        
+        <div class="user-profile-box">
+            <div class="profile-avatar-container">
+                <img src="https://i0.wp.com/idexpasco.edu.pe/wp-content/uploads/2024/03/Omar_Rivera_Z.png?resize=367%2C371&ssl=1" alt="Ing. Mg. Omar Rivera Z." class="avatar-img">
+                <span class="status-indicator online"></span>
+            </div>
+            <div class="profile-meta">
+                <span class="profile-name">Ing. Mg. Omar Rivera Z.</span>
+                <span class="rol-etiqueta">👨‍🏫 DOCENTE ORD.</span>
+            </div>
         </div>
 
-        <div class="card">
-            <h3>Estudiantes</h3>
-            <p>80 Estudiantes</p>
-        </div>
+        <ul class="sidebar-menu">
+            <li class="menu-item active" onclick="window.location='panel.html'">
+                <i class="fa-solid fa-chart-pie"></i> <span>Dashboard Central</span>
+            </li>
+            <li class="menu-item" onclick="window.location='cursos.html'">
+                <i class="fa-solid fa-book"></i> <span>Mis Cursos / Sílabos</span>
+            </li>
+            <li class="menu-item" onclick="window.location='notas.html'">
+                <i class="fa-solid fa-pen-to-square"></i> <span>Subir Calificaciones</span>
+            </li>
+            <li class="menu-item" onclick="window.location='estudiantes.html'">
+                <i class="fa-solid fa-users"></i> <span>Padrón de Estudiantes</span>
+            </li>
+            <li class="menu-item" onclick="window.location='informes.html'">
+                <i class="fa-solid fa-file-lines"></i> <span>Informes y Actas</span>
+            </li>
+            <li class="btn-cerrar-sesion" onclick="window.location='../login.html'">
+                <i class="fa-solid fa-right-from-bracket"></i> <span>Cerrar Sesión</span>
+            </li>
+        </ul>
+    </aside>
 
+    <div class="main-layout">
+        
+        <header class="top-navbar">
+            <div class="nav-left">
+                <span class="academic-period">
+                    <i class="fa-solid fa-graduation-cap"></i> Semestre Académico Activo: <strong style="color: #2563eb;">2026 - I</strong>
+                </span>
+                <span class="divider">|</span>
+                <span class="academic-timer" style="background: #f1f5f9; padding: 4px 12px; border-radius: 20px; font-size: 13px; color: #334155; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+                    <i class="fa-solid fa-stopwatch animar-reloj" style="color: #ef4444;"></i> 
+                    Expiración de sesión: <span id="timer-display" style="color: #dc2626; font-family: monospace;">15:00</span>
+                </span>
+            </div>
+            <div class="nav-right">
+                <div class="notifications-badge" onclick="alert('Centro de Alertas:\n1. Cierre de actas este domingo.\n2. Reunión pedagógica programada.')">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="badge-count">2</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="contenido">
+            
+            <div class="dashboard-header-premium">
+                <div class="welcome-text">
+                    <h1>Consola Unificada del Docente</h1>
+                    <p>Monitoreo analítico integral de unidades didácticas, auditoría de portafolios pedagógicos y alertas de rendimiento estudiantil.</p>
+                </div>
+            </div>
+
+            <div class="cards">
+                <div class="card premium-card" style="border-left: 4px solid #3b82f6;">
+                    <div class="card-body-layout">
+                        <div class="card-info-side">
+                            <h3>Cursos Asignados</h3>
+                            <p class="counter-num">05</p>
+                            <span class="counter-subtext">Unidades Didácticas</span>
+                        </div>
+                        <div class="card-icon-side" style="color: #3b82f6;"><i class="fa-solid fa-folder-tree"></i></div>
+                    </div>
+                </div>
+                <div class="card premium-card" style="border-left: 4px solid #10b981;">
+                    <div class="card-body-layout">
+                        <div class="card-info-side">
+                            <h3>Estudiantes Totales</h3>
+                            <p class="counter-num">80</p>
+                            <span class="counter-subtext">Alumnos Matriculados</span>
+                        </div>
+                        <div class="card-icon-side" style="color: #10b981;"><i class="fa-solid fa-user-graduate"></i></div>
+                    </div>
+                </div>
+                <div class="card premium-card" style="border-left: 4px solid #eab308;">
+                    <div class="card-body-layout">
+                        <div class="card-info-side">
+                            <h3>Promedio General</h3>
+                            <p class="counter-num">15.4</p>
+                            <span class="counter-subtext">Nota Regular del Ciclo</span>
+                        </div>
+                        <div class="card-icon-side" style="color: #eab308;"><i class="fa-solid fa-chart-line"></i></div>
+                    </div>
+                </div>
+                <div class="card premium-card" style="border-left: 4px solid #ef4444;">
+                    <div class="card-body-layout">
+                        <div class="card-info-side">
+                            <h3>Alertas Críticas</h3>
+                            <p class="counter-num">04</p>
+                            <span class="counter-subtext">Casos de Deserción / Riesgo</span>
+                        </div>
+                        <div class="card-icon-side" style="color: #ef4444;"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="seccion-titulo-avanzado"><i class="fa-solid fa-circle-nodes"></i> Acciones y Accesos Rápidos de Gestión</h3>
+            <div class="grid-accesos-premium">
+                <div class="acceso-card" onclick="alert('Abriendo repositorio de sílabos e instrumentos de evaluación...')">
+                    <i class="fa-solid fa-cloud-arrow-up" style="color: #3b82f6;"></i>
+                    <h4>Subir Sílabos</h4>
+                    <p>Formatos e instrumentos pedagógicos</p>
+                </div>
+                <div class="acceso-card" onclick="window.location='estudiantes.html'">
+                    <i class="fa-solid fa-signature" style="color: #10b981;"></i>
+                    <h4>Control de Asistencia</h4>
+                    <p>Registro nominal diario automatizado</p>
+                </div>
+                <div class="acceso-card" onclick="alert('Iniciando videoconferencia institucional en Microsoft Teams corporativo...')">
+                    <i class="fa-solid fa-video" style="color: #8b5cf6;"></i>
+                    <h4>Videoclase / Tutoría</h4>
+                    <p>Enlace de sala virtual activa</p>
+                </div>
+                <div class="acceso-card" onclick="window.location='informes.html'">
+                    <i class="fa-solid fa-print" style="color: #f59e0b;"></i>
+                    <h4>Descargar Actas</h4>
+                    <p>Consolidados y registros auxiliares</p>
+                </div>
+            </div>
+
+            <h3 class="seccion-titulo-avanzado"><i class="fa-solid fa-calendar-days"></i> Cronograma y Distribución de Horario Semanal</h3>
+            <div class="tarjeta-blanca scroll-x-auto">
+                <table class="tabla-horario-premium">
+                    <thead>
+                        <tr>
+                            <th>Bloque Horario</th>
+                            <th>Lunes</th>
+                            <th>Martes</th>
+                            <th>Miércoles</th>
+                            <th>Jueves</th>
+                            <th>Viernes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="horario-time">08:00 - 09:30</td>
+                            <td class="class-cell software">Desarrollo Software <br><span>Comp. V - A101</span></td>
+                            <td class="empty-cell">-</td>
+                            <td class="empty-cell">-</td>
+                            <td class="empty-cell">-</td>
+                            <td class="empty-cell">-</td>
+                        </tr>
+                        <tr>
+                            <td class="horario-time">10:45 - 13:00</td>
+                            <td class="empty-cell">-</td>
+                            <td class="empty-cell">-</td>
+                            <td class="class-cell sistemas">Sistemas Operativos <br><span>Comp. III - Lab B</span></td>
+                            <td class="empty-cell">-</td>
+                            <td class="empty-cell">-</td>
+                        </tr>
+                        <tr>
+                            <td class="horario-time">18:00 - 19:30</td>
+                            <td class="empty-cell">-</td>
+                            <td class="empty-cell">-</td>
+                            <td class="empty-cell">-</td>
+                            <td class="empty-cell">-</td>
+                            <td class="class-cell electronica">Electrónica Digital <br><span>Elec. Ind. I - Lab 3</span></td>
+                        </tr>
+                        <tr>
+                            <td class="horario-time">19:30 - 21:45</td>
+                            <td class="empty-cell">-</td>
+                            <td class="empty-cell">-</td>
+                            <td class="empty-cell">-</td>
+                            <td class="class-cell redes">Análisis Redes Datos <br><span>Comp. VI - A204</span></td>
+                            <td class="class-cell electronica">Electrónica Digital <br><span>Elec. Ind. I - Lab 3</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid-layout-dos-columnas margin-top-md">
+                
+                <div class="columna-flex-side">
+                    <div class="tarjeta-blanca border-top-red">
+                        <div class="card-header-flex">
+                            <h4><i class="fa-solid fa-user-shield" style="color: #ef4444;"></i> Casos de Alerta Temprana de Alumnos</h4>
+                        </div>
+                        <p class="sub-indicador-p">Filtro de estudiantes con riesgo de desaprobación por faltas o notas menores a 11.</p>
+                        
+                        <div class="lista-alertas-nominal">
+                            <div class="alerta-individual-box">
+                                <div class="alerta-avatar-pseudo"><i class="fa-solid fa-user-large"></i></div>
+                                <div class="alerta-info-txt">
+                                    <h5>Juan Pérez Ramos</h5>
+                                    <p>Curso: Desarrollo de Software Integrado</p>
+                                </div>
+                                <div class="alerta-status-badge critico">Inasistencias 26%</div>
+                            </div>
+
+                            <div class="alerta-individual-box">
+                                <div class="alerta-avatar-pseudo"><i class="fa-solid fa-user-large"></i></div>
+                                <div class="alerta-info-txt">
+                                    <h5>Lizbeth Carhuaricra Alania</h5>
+                                    <p>Curso: Análisis de Redes de Datos</p>
+                                </div>
+                                <div class="alerta-status-badge critico">Promedio: 09.5</div>
+                            </div>
+
+                            <div class="alerta-individual-box">
+                                <div class="alerta-avatar-pseudo"><i class="fa-solid fa-user-large"></i></div>
+                                <div class="alerta-info-txt">
+                                    <h5>Kevin Solis Vega</h5>
+                                    <p>Curso: Electrónica Analógica y Digital</p>
+                                </div>
+                                <div class="alerta-status-badge advertencia">Inasistencias 18%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="columna-flex-side">
+                    <div class="tarjeta-blanca border-top-amber">
+                        <div class="card-header-flex">
+                            <h4><i class="fa-solid fa-folder-open" style="color: #f59e0b;"></i> Formatos Académicos y Enlaces del Servidor</h4>
+                        </div>
+                        <p class="sub-indicador-p">Descarga directa de documentos normativos oficiales vigentes del IDEX.</p>
+                        
+                        <ul class="lista-formatos-descarga">
+                            <li>
+                                <div class="file-tipo-icon"><i class="fa-regular fa-file-word" style="color: #2563eb;"></i></div>
+                                <div class="file-meta-txt">
+                                    <h6>Estructura del Portafolio Pedagógico 2026</h6>
+                                    <p>Tamaño: 2.4 MB | Formato: .docx</p>
+                                </div>
+                                <button class="btn-action-download" onclick="alert('Descargando Estructura de Portafolio...')"><i class="fa-solid fa-download"></i></button>
+                            </li>
+                            <li>
+                                <div class="file-tipo-icon"><i class="fa-regular fa-file-pdf" style="color: #dc2626;"></i></div>
+                                <div class="file-meta-txt">
+                                    <h6>Reglamento Interno de Evaluación y Faltas</h6>
+                                    <p>Tamaño: 5.1 MB | Formato: .pdf</p>
+                                </div>
+                                <button class="btn-action-download" onclick="alert('Abriendo Reglamento Oficial...')"><i class="fa-solid fa-eye"></i></button>
+                            </li>
+                            <li>
+                                <div class="file-tipo-icon"><i class="fa-regular fa-file-excel" style="color: #10b981;"></i></div>
+                                <div class="file-meta-txt">
+                                    <h6>Plantilla de Registro de Notas Auxiliar</h6>
+                                    <p>Tamaño: 1.1 MB | Formato: .xlsx</p>
+                                </div>
+                                <button class="btn-action-download" onclick="alert('Descargando Plantilla Excel...')"><i class="fa-solid fa-download"></i></button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <h3 class="seccion-titulo-avanzado"><i class="fa-solid fa-bullhorn"></i> Muro de Anuncios y Comunicados Oficiales</h3>
+            <div class="tablon-comunicados-container">
+                <div class="comunicado-card urgente">
+                    <div class="comunicado-header-box">
+                        <span class="tag-categoria urgente">Urgente</span>
+                        <span class="comunicado-fecha">Publicado hoy - 08:30 AM</span>
+                    </div>
+                    <h4>📌 Cierre Improrrogable de Registro de Calificaciones Parciales</h4>
+                    <p>Se recuerda a todo el cuerpo docente que la plataforma institucional cerrará automáticamente la carga de notas parciales este domingo a las 23:59 horas. Por favor, aseguren el correcto ingreso de sus calificaciones continuas para salvaguardar el orden en los registros institucionales.</p>
+                </div>
+
+                <div class="comunicado-card informativo margin-top-sm">
+                    <div class="comunicado-header-box">
+                        <span class="tag-categoria capacitacion">Capacitación</span>
+                        <span class="comunicado-fecha">Publicado ayer</span>
+                    </div>
+                    <h4>💡 Taller Metodológico: Diseño de Evaluaciones por Competencias Tecnológicas</h4>
+                    <p>La Dirección de Innovación Pedagógica del IDEX Pasco invita a todos los docentes ordinarios y contratados a participar en la jornada de capacitación presencial este miércoles en el auditorio central. Se validarán las matrices curriculares y se entregarán las constancias correspondientes.</p>
+                </div>
+            </div>
+
+        </main>
     </div>
 
-</div>
+    <script>
+        function startTimer(duration, display) {
+            let timer = duration, minutes, seconds;
+            let countdown = setInterval(function () {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                display.textContent = minutes + ":" + seconds;
+
+                if (--timer < 0) {
+                    clearInterval(countdown);
+                    alert("Su sesión de seguridad ha expirado. Por favor, vuelva a iniciar sesión.");
+                    window.location = '../login.html'; 
+                }
+            }, 1000);
+        }
+
+        window.onload = function () {
+            let fifteenMinutes = 60 * 15, 
+                display = document.querySelector('#timer-display');
+            if (display) {
+                startTimer(fifteenMinutes, display);
+            }
+        };
+    </script>
 
 </body>
 </html>
